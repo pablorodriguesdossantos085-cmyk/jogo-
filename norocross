@@ -1,0 +1,22 @@
+cd /home/claude; cat > cam.py <<'EOF'
+F='/mnt/user-data/outputs/motocross.html';h=open(F).read()
+def sub(a,b):
+    global h
+    assert h.count(a)==1,(a,h.count(a)); h=h.replace(a,b)
+sub("</style>","""nav button{justify-self:center;align-self:end;width:clamp(66px,11vw,100px);height:clamp(66px,11vw,100px);padding:0;border-radius:50%;opacity:.92;color:#fff;border:3px solid #ffffffb0;background:radial-gradient(circle at 35% 28%,#5b6675,#161b24 72%);box-shadow:0 6px 0 #0008,0 8px 16px #0007;transition:transform .07s,box-shadow .07s,filter .07s}
+nav button[data-k=ArrowUp]{background:radial-gradient(circle at 35% 28%,#5fe07a,#0d6b2b 72%)}nav button[data-k=ArrowDown]{background:radial-gradient(circle at 35% 28%,#ff6b5e,#8a130d 72%)}
+nav button.on{transform:translateY(5px) scale(.93);box-shadow:0 1px 0 #0008,0 0 22px #ffd21f;border-color:#ffd21f;filter:brightness(1.25)}
+nav svg{width:46%;height:46%;fill:currentColor;pointer-events:none;display:block;margin:auto}nav span{display:block;font-size:11px;pointer-events:none}
+#camera{position:fixed;z-index:2;top:92px;right:calc(10px + env(safe-area-inset-right,0px));padding:10px 14px}#camera[hidden]{display:none}
+</style>""")
+for k,nome,d in(('ArrowLeft','Esquerda','M16 3 4 12l12 9z'),('ArrowRight','Direita','M8 3l12 9-12 9z'),('ArrowDown','Freio','M5 5h14v14H5z'),('ArrowUp','Acelerar','M12 3 3 14h5v7h8v-7h5z')):
+    sub('<button data-k="%s">%s</button>'%(k,nome),'<button data-k="%s" aria-label="%s"><svg viewBox="0 0 24 24"><path d="%s"/></svg><span>%s</span></button>'%(k,nome,d,nome))
+sub("<nav>",'<button id="camera" hidden>Câmera</button>\n<nav>')
+sub("function tecla(k,v){K[k]=v;","function tecla(k,v){K[k]=v;const bt=document.querySelector('[data-k=\"'+k+'\"]');if(bt)bt.classList.toggle('on',!!v);")
+sub("corpo.add(m.scene);faltam--","m.scene.name=id;corpo.add(m.scene);faltam--")
+sub("c.visible=true;c.position.set(0,0,0);","c.visible=true;c.traverse(o=>{if(o.name==='piloto')o.visible=true});c.position.set(0,0,0);")
+sub("$('voltar').hidden=v;","$('voltar').hidden=v;$('camera').hidden=v;")
+sub("let noiteOn=false","let primeira=false;$('camera').onclick=()=>{primeira=!primeira};\nlet noiteOn=false")
+sub("sol.position.set(p.x+cx","""const eu=corpo.getObjectByName('piloto');if(eu)eu.visible=!(primeira&&!noLobby);
+ if(primeira&&!noLobby){moto.updateMatrixWorld(true);cam.position.copy(moto.localToWorld(new T.Vector3(0,usaCarro?1.42:1.68,usaCarro?-.55:.12)));cam.lookAt(moto.localToWorld(new T.Vector3(0,usaCarro?1.05:1.05,-7)));cam.rotateZ(corpo.rotatio
+… (last line cut; +6 more rows)
