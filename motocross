@@ -1,0 +1,20 @@
+cd /home/claude; cat > fp.py <<'EOF'
+F='/mnt/user-data/outputs/motocross.html';h=open(F).read()
+def sub(a,b):
+    global h
+    assert h.count(a)==1,(a,h.count(a)); h=h.replace(a,b)
+def mostrador(x,y,r,idp,rotulo,marcas):
+    s=f'<circle cx="{x}" cy="{y}" r="{r}" fill="#07090c" stroke="#aab3bd" stroke-width="4"/>'
+    s+=f'<circle cx="{x}" cy="{y}" r="{r-9}" fill="none" stroke="#dfe6ee" stroke-width="6" stroke-dasharray="2 {(r-9)*0.45:.1f}"/>'
+    s+=f'<line id="{idp}" x1="{x}" y1="{y}" x2="{x}" y2="{y-r+12}" stroke="#ff3b2f" stroke-width="4" stroke-linecap="round" transform="rotate(-135 {x} {y})"/><circle cx="{x}" cy="{y}" r="6" fill="#ff3b2f"/>'
+    return s+f'<text x="{x}" y="{y+r*.62:.0f}" fill="#fff" font-size="13" text-anchor="middle">{rotulo}</text>'
+luva=lambda x,y,dx: f'<path d="M{x-dx} 470L{x-22} {y+10}h44L{x-dx+110} 470z" fill="#1550b8"/><rect x="{x-32}" y="{y-24}" width="64" height="50" rx="22" fill="#14181f" stroke="#4a5260" stroke-width="3"/><path d="M{x-20} {y-12}h40M{x-20} {y+2}h40" stroke="#ffd21f" stroke-width="4"/>'
+carro=('<g id="cabine">'
+ '<path d="M0 0h1000v34Q500 62 0 34z" fill="#101317"/><path d="M0 0h70L175 285H95L0 120z" fill="#15191f"/><path d="M1000 0h-70L825 285h80l95-165z" fill="#15191f"/>'
+ '<rect x="430" y="44" width="140" height="44" rx="10" fill="#0c0f13" stroke="#333b46" stroke-width="4"/><rect x="438" y="51" width="124" height="30" rx="6" fill="#8fb4cf" opacity=".55"/>'
+ '<path d="M0 290Q200 252 330 258Q500 215 670 258Q800 252 1000 290V450H0z" fill="#1a1f26"/><path d="M0 290Q200 252 330 258Q500 215 670 258Q800 252 1000 290" fill="none" stroke="#3c4653" stroke-width="6"/>'
+ '<path d="M360 345Q370 232 500 232T640 345z" fill="#0d1014"/>'
+ +mostrador(437,300,50,'ag_v','km/h',1)+mostrador(563,300,50,'ag_r','RPM x1000',1)+
+ '<text id="marcha" x="500" y="292" fill="#ffd21f" font-size="30" text-anchor="middle">N</text><text id="digital" x="500" y="318" fill="#7dffb0" font-size="16" text-anchor="middle">0</text>'
+ '<rect x="680" y="285" width="160" height="92" rx="8" fill="#06131f" stroke="#566274" stroke-width="3"/><text x="760" y="310" fill="#7fd3ff" font-size="15" text-anchor="middle">NAVEGADOR</text><text id="nav_m" x="760" y="342" fill="#fff" font-size="24" text-anchor="middle"></text><text id="nav_p" x="760" y="366" fill="#ffd21f" font-size="17" text-anchor="middle"></text>'
+… (+67 more rows)
